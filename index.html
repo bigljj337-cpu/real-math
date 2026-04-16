@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임과 함께하는 신나는 사칙연산</title>
+    <!-- 폰트 적용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 상단 네비게이션바 (프린트시 숨김) -->
+    <nav class="top-nav">
+        <div class="logo" id="nav-home" style="cursor:pointer;" title="처음 화면으로">🐸 재미있는 수학 공부</div>
+        <div class="nav-links">
+            <button id="nav-worksheet" class="nav-btn">연습장 풀기</button>
+            <button id="nav-game" class="nav-btn">🎯 게임하기</button>
+            <button id="nav-wrong" class="nav-btn">📝 오답노트</button>
+        </div>
+    </nav>
+
+    <div id="app" class="two-pane-layout">
+        <!-- 메인 첫 화면 -->
+        <section id="view-menu" class="view active full-view">
+            <div style="text-align:center; padding: 40px 20px;">
+                <h1 style="font-size:3.5rem; color:var(--primary); margin-bottom:15px; letter-spacing:2px;">🐸 세상에서 가장 신나는 수학!</h1>
+                <p style="font-size:1.5rem; color:#64748b; margin-bottom:60px;">어떤 재미있는 공부를 해볼까요? 아래 메뉴를 클릭하세요!</p>
+                
+                <div class="menu-cards" style="display:flex; justify-content:center; gap:30px;">
+                    <div class="menu-card" id="card-worksheet">
+                        <div class="card-icon">✍️</div>
+                        <h3>연습장 풀기</h3>
+                        <p style="color:#64748b;">단계별로 사칙연산의 달인이 되어보아요</p>
+                    </div>
+                    <div class="menu-card" id="card-game">
+                        <div class="card-icon">🎯</div>
+                        <h3>게임하기</h3>
+                        <p style="color:#64748b;">신나는 두 가지 미니게임 즐기기!</p>
+                    </div>
+                    <div class="menu-card" id="card-wrong">
+                        <div class="card-icon">📝</div>
+                        <h3>오답 노트</h3>
+                        <p style="color:#64748b;">내가 실수했던 문제들만 모아 완벽 복습!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 뷰 1: 연습장 모드 (사이드바 + 학습지) -->
+        <section id="view-worksheet" class="view hidden two-pane-container">
+            <!-- 모바일 사이드바 토글 -->
+            <button id="btn-sidebar-toggle" class="sidebar-toggle-btn">⚙️ 설정</button>
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+                        <!-- 왼쪽 사이드바 (설정) -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">✍️ 쉬운 수학 문제</h2>
+                
+                <div class="setting-group">
+                    <label>학습 단계 선택</label>
+                    <div class="btn-group">
+                        <button class="btn-stage active" data-stage="1">1단계 🥚</button>
+                        <button class="btn-stage" data-stage="2">2단계 🐸</button>
+                        <button class="btn-stage" data-stage="3">3단계 👑</button>
+                    </div>
+                    <small style="color:#64748b; font-size:0.8rem; margin-top:5px; display:block; text-align:center;">1:가이드, 2:구분선만, 3:실전용</small>
+                </div>
+
+                <div class="setting-group">
+                    <label>연산 선택</label>
+                    <div class="op-btns">
+                        <button class="btn-op active" data-op="+">➕ 덧셈</button>
+                        <button class="btn-op" data-op="-">➖ 뺄셈</button>
+                        <button class="btn-op" data-op="*">✖️ 곱셈</button>
+                        <button class="btn-op" data-op="/">➗ 나눗셈</button>
+                    </div>
+                </div>
+
+                <!-- 추가요청: 자리수 설정 -->
+                <div class="setting-group">
+                    <label>자리수 설정</label>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div>
+                            <span style="font-size:0.9rem; color:#475569;">첫번째 수:</span>
+                            <select id="digit1-select" class="setting-input">
+                                <option value="1">1자리 (1~9)</option>
+                                <option value="2">2자리 (10~99)</option>
+                                <option value="3">3자리 (100~999)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span style="font-size:0.9rem; color:#475569;">두번째 수:</span>
+                            <select id="digit2-select" class="setting-input">
+                                <option value="1" selected>1자리 (1~9)</option>
+                                <option value="2">2자리 (10~99)</option>
+                                <option value="3">3자리 (100~999)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-generate" class="btn btn-primary w-100 mt-10">새로운 문제 만들기</button>
+                <div class="divider-line"></div>
+                
+                <button id="btn-grade" class="btn btn-success w-100">💯 채점하기</button>
+                <button id="btn-print" class="btn btn-secondary w-100 mt-10">🖨️ 인쇄하기</button>
+            </aside>
+
+            <!-- 오른쪽 학력평가(A4형태) -->
+            <main class="worksheet-area">
+                <div class="a4-paper">
+                    <div class="paper-header">
+                        <h1 class="paper-title">수학 연습장</h1>
+                        <div class="paper-info">
+                            <span class="info-label">이름 : <input type="text" class="info-input"></span>
+                            <span class="info-label">점수 : <input type="text" id="score-input" class="info-input" readonly></span>
+                        </div>
+                    </div>
+                    <hr class="header-line">
+                    
+                    <div id="worksheet-grid" class="grid-container">
+                        <!-- 동적 생성될 연습장 세로 문제들 (12개) -->
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- 뷰 2: 게임하기 모드 -->
+        <section id="view-game" class="view hidden full-view">
+            <div class="game-header">
+                <h2>🎮 신나는 미니 게임</h2>
+                <div style="display:flex; gap:20px; align-items:center;">
+                    <div id="game-info" style="font-size:1.5rem; font-weight:bold; color:var(--primary);">로딩 중...</div>
+                    <div id="game-timer" style="font-size:1.5rem; font-weight:bold; color:#ef4444;"></div>
+                </div>
+            </div>
+
+            <div id="game-area" style="background: #e0f2fe; border: 4px solid #bae6fd; border-radius:15px; position:relative; overflow:hidden; width: 100%; height: 550px;">
+                <!-- Buttons will be injected here by app.js -->
+            </div>
+        </section>
+
+        <!-- 뷰 3: 오답노트 모드 -->
+        <section id="view-wrong" class="view hidden full-view">
+            <div class="paper-header">
+                <h1 class="paper-title">나의 오답 노트</h1>
+                <p>틀렸던 문제들을 다시 풀어보며 완벽하게 내 것으로 만들어요!</p>
+            </div>
+            <hr class="header-line">
+            <div id="wrong-grid" class="grid-container wrong-container">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+    </div>
+
+    <!-- 힌트 참조 모달 -->
+    <div id="hint-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="btn-close" id="btn-close-hint">❌</button>
+            <h3 style="margin-bottom: 5px;">힌트를 볼까요?</h3>
+            <p style="font-size:0.9rem; color:#64748b;">(사탕을 누르면 숫자로 변해요!)</p>
+            <div id="hint-visuals">
+                <!-- 사탕/병아리 렌더링 -->
+            </div>
+            <p id="hint-text">사탕 10개가 있는데 2계를 먹었어요. 몇 개가 남을까요?</p>
+            <button id="btn-play-voice" class="btn btn-secondary mt-10">🔊 소리로 듣기</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

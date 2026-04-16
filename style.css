@@ -1,0 +1,392 @@
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary: #ec4899;
+    --success: #10b981;
+    --bg-color: #f1f5f9;
+    --sidebar-bg: #ffffff;
+    --text-main: #1e293b;
+    --border-color: #e2e8f0;
+    --paper-bg: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    min-height: 100vh;
+}
+
+/* Nav */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.logo { font-size: 1.5rem; color: var(--primary); font-weight: bold; }
+.nav-btn {
+    padding: 8px 16px; margin-left: 10px; border: none; background: transparent;
+    font-family: inherit; font-size: 1.1rem; cursor: pointer; border-radius: 8px; transition: 0.2s;
+}
+.nav-btn:hover { background: var(--bg-color); }
+.nav-btn.active { background: var(--primary); color: white; }
+
+/* Layouts */
+#app { padding: 20px; max-width: 1400px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.4s; }
+.two-pane-container.active { display: flex; animation: fadeIn 0.4s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Fix right side drop down issue */
+.two-pane-container {
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: nowrap; /* Prevent dropping down */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px; /* Reduced from 300px to give more space to A4 paper */
+    background: var(--sidebar-bg);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    flex-shrink: 0; /* Let main area shrink if needed, not the sidebar */
+}
+.sidebar-title { font-size: 1.3rem; color: var(--primary); margin-bottom: 25px; display: flex; align-items: center; gap: 8px; }
+
+.setting-group { margin-bottom: 20px; }
+.setting-group label { display: block; font-size: 1rem; color: #475569; margin-bottom: 8px; font-weight:bold; }
+
+.stage-btns, .op-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-stage, .btn-op {
+    padding: 8px; background: white; border: 1px solid var(--border-color);
+    border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9rem; transition: 0.2s;
+}
+.btn-stage.active, .btn-op.active {
+    background: rgba(99, 102, 241, 0.1); border-color: var(--primary); color: var(--primary); font-weight: bold;
+}
+.setting-input {
+    width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; font-size: 1rem;
+}
+
+.w-100 { width: 100%; }
+.mt-10 { margin-top: 10px; }
+.divider-line { height: 1px; background: var(--border-color); margin: 20px 0; }
+
+.btn {
+    padding: 12px; border: none; border-radius: 8px; font-family: inherit; font-size: 1.1rem; cursor: pointer; transition: 0.2s; color: white;
+}
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); }
+.btn-secondary { background: #64748b; }
+
+/* Worksheet Area (A4 Paper) */
+.worksheet-area { 
+    flex-grow: 1; 
+    overflow-x: auto; 
+    min-width: 0; /* Prevents flex children from pushing bounds */
+}
+.a4-paper {
+    background: var(--paper-bg); padding: 30px; border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05); min-height: 842px; min-width: 600px;
+}
+.paper-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 15px; }
+.paper-title { font-size: 2.2rem; letter-spacing: 2px; }
+.info-label { font-size: 1.1rem; margin-left: 15px; color: #334155; }
+.info-input {
+    border: none; border-bottom: 1px solid #000; width: 80px; font-family: inherit; font-size: 1.2rem; outline: none; text-align: center;
+}
+#score-input { width: 60px; color: var(--secondary); font-weight: bold; }
+.header-line { border: none; border-top: 2px solid #000; margin-bottom: 30px; }
+
+/* Worksheet Grid */
+.grid-container {
+    display: grid;
+    /* 12 problems = 4 cols x 3 rows is perfect alignment */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.wrong-container {
+    grid-template-columns: repeat(4, 1fr) !important;
+}
+
+/* Vertical Math Component */
+.v-prob-wrapper {
+    position: relative;
+    padding: 10px;
+    border-radius: 8px;
+}
+.v-prob-wrapper.wrong { background-color: rgba(239, 68, 68, 0.1); }
+.v-prob-wrapper.correct { background-color: rgba(16, 185, 129, 0.1); }
+
+.prob-num-label { position: absolute; left: 0; top: 0; font-size: 1rem; color: #64748b; font-family: sans-serif; }
+.btn-hint-mini { position: absolute; right: 0; top: 0; cursor: pointer; background:none; border:none; font-size: 1.2rem; }
+
+/* vertical-math: 위 섹션에서 재정의됨 */
+.math-grid {
+    display: flex; flex-direction: column; align-items: flex-end; width: 100%; position: relative;
+}
+.grid-row {
+    display: flex; justify-content: flex-end; width: 100%; pointer-events: none;
+}
+/* carry-row 정의는 아래 섹션에서 통합 */
+.grid-cell {
+    width: 25px; height: 35px; display: flex; justify-content: center; align-items: flex-end; font-size: 2rem;
+}
+.grid-cell.op { justify-content: flex-start; color: var(--primary); }
+.grid-cell.divider { border-left: 2px dashed #cbd5e1; }
+.carry-box {
+    width: 20px; height: 20px; border: 1px dashed #cbd5e1; border-radius: 4px; pointer-events: auto;
+    font-family: inherit; text-align: center; font-size: 0.9rem; color: #ef4444; background: transparent; outline: none;
+}
+.v-divider { width: 100%; height: 2px; background: #000; margin: 8px 0; }
+.ans-wrapper { position: relative; width: 100%; display:flex; align-items:center; }
+.v-ans {
+    width: 100%; text-align: right; font-size: 1.8rem; font-family: inherit; border: none; background: rgba(241, 245, 249, 0.5);
+    border-radius: 6px; padding: 2px 5px; letter-spacing: 5px; outline: none; color: var(--primary);
+}
+.v-ans:focus { background: #e0e7ff; }
+.traced-ans { position: absolute; right: 5px; top: 0; bottom: 0; opacity: 0.2; pointer-events: none; color: #000; letter-spacing: 5px; display:flex; align-items:center; justify-content:flex-end; }
+
+/* Vertical Division Layout */
+.vertical-division {
+    display: flex; flex-direction: column; align-items: flex-end; font-size: 1.8rem; margin-top: 15px; width: 80%; margin-left: auto; margin-right: auto;
+}
+.div-top {
+    display: flex; justify-content: flex-end; width: 100%; margin-bottom: 0px;
+}
+.div-ans-wrapper {
+    width: 60%; /* align with bracket width */
+    margin-right: 5px;
+}
+.div-bottom {
+    display: flex; align-items: flex-start; justify-content: flex-end; width: 100%;
+}
+.div-divisor {
+    margin-right: 8px; margin-top: 5px;
+}
+.div-bracket {
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-top-left-radius: 10px;
+    padding: 5px 5px 0 10px;
+    min-width: 60%;
+    text-align: right;
+}
+
+/* Hide number spinners to fix overlapping */
+.v-ans::-webkit-outer-spin-button,
+.v-ans::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.v-ans[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Full View (Game, Wrong Notes) */
+.full-view {
+    background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); min-height: 80vh;
+}
+.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+#game-area { width: 100%; height: 600px; background: #f8fafc; border-radius: 12px; position: relative; border: 2px solid var(--border-color); overflow: hidden; }
+
+/* New Game Elements */
+.game-coin {
+    position: absolute; width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15); z-index: 10;
+}
+.coin-100 { background: #e2e8f0; border: 4px solid #94a3b8; color: #334155; }
+.coin-10 { background: #fef08a; border: 4px solid #ca8a04; color: #854d0e; }
+.coin-1 { background: #fca5a5; border: 4px solid #dc2626; color: #7f1d1d; }
+
+.player-bucket {
+    position: absolute; bottom: 10px; left: 0; 
+    width: 120px; height: 160px;
+    background: url('C:/Users/user/.gemini/antigravity/brain/6a0d87d6-111d-4144-82cb-d865c49864c4/boy_pockets_1776302177466.png') no-repeat center bottom;
+    background-size: contain;
+    will-change: transform; z-index: 20;
+}
+
+.enemy-snow {
+    position: absolute; width: 70px; height: 70px;
+    font-size: 4rem; display:flex; align-items:center; justify-content:center;
+    transition: transform 0.3s, opacity 0.3s; cursor: crosshair; user-select: none;
+}
+.enemy-snow.hit { transform: rotate(90deg) translateY(20px); opacity: 0.4; pointer-events:none; }
+.snowball-cursor {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23ffffff" stroke="%23cbd5e1" stroke-width="2"/></svg>') 16 16, crosshair !important;
+}
+
+/* Menu Cards */
+.menu-card { background: white; padding: 50px 20px; border-radius: 16px; text-align: center; width: 350px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; border: 3px solid #f1f5f9; word-break: keep-all; }
+.menu-card p { white-space: nowrap; }
+.menu-card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15); border-color: var(--primary); }
+.card-icon { font-size: 5rem; margin-bottom: 20px; }
+.menu-card h3 { font-size: 2rem; margin-bottom: 15px; color: var(--primary); }
+
+/* Multi-modal */
+.modal { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; z-index: 100;}
+.modal.hidden { display: none; }
+.modal-content { background: white; padding: 30px; border-radius: 16px; position: relative; min-width: 400px; text-align: center; max-width: 600px; }
+.btn-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;}
+#hint-visuals { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; min-height: 80px; }
+.hint-item { width: 50px; height: 50px; cursor: pointer; transition: transform 0.2s;}
+.hint-item:hover { transform: scale(1.1); }
+
+/* Changed to number-mode class for candy -> number interaction */
+.hint-item.number-mode {
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.5rem; background: var(--success); color: white;
+    border-radius: 50%; font-weight: bold; width: 40px; height: 40px; padding: 5px;
+    cursor: default;
+}
+.hint-item.number-mode:hover { transform: none; }
+
+/* ── 세로셈 격자 (vrow / vc) ── */
+.vertical-math {
+    display: flex; flex-direction: column; align-items: flex-end;
+    font-size: 1.8rem; margin-top: 15px; width: 100%; padding-right: 8%;
+}
+.vrow {
+    display: flex; justify-content: flex-end; width: 100%;
+    line-height: 1.3;
+}
+/* 각 자리 칸 */
+.vc {
+    width: 28px; min-height: 36px;
+    display: flex; align-items: flex-end; justify-content: center;
+    font-size: 1.8rem;
+}
+/* 세로 구분선: 1,2단계에서 첫 번째 숫자 칸 왼쪽 */
+.vc-border {
+    border-left: 2px dashed #cbd5e1;
+}
+/* 연산기호 칸 */
+.vc-op {
+    color: var(--primary);
+    justify-content: flex-start;
+}
+/* carry-row 칸 높이 */
+.carry-row .vc {
+    min-height: 24px; align-items: center;
+}
+
+/* ── 나눗셈 풀이과정 ── */
+.div-proc-val {
+    text-align: right;
+    padding: 2px 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 1.6rem;
+    gap: 4px;
+}
+.div-proc-line {
+    border-top: 1px solid #94a3b8;
+    margin: 4px 0;
+}
+.div-proc-input {
+    width: 80px; text-align: right; font-size: 1.4rem;
+    font-family: inherit; border: none;
+    border-bottom: 1px dashed #94a3b8;
+    background: transparent; outline: none;
+    color: var(--primary);
+}
+.div-proc-input:focus { border-bottom-color: var(--primary); background: #e0e7ff; border-radius: 4px; }
+.rem-input { width: 60px; }
+
+/* Division process (stage 1 guide) */
+.div-process {
+    margin-top: 8px;
+    font-size: 1.4rem;
+    color: #adb5bd;
+    text-align: right;
+    padding-right: 5px;
+}
+.div-process-row {
+    padding: 2px 0;
+}
+.traced-div {
+    opacity: 0.35;
+    pointer-events: none;
+    font-style: italic;
+}
+.div-process-line {
+    border-top: 1px dashed #ced4da;
+    margin: 4px 0;
+}
+
+/* carry-row: flex-end 정렬로 오른쪽 맞춤 */
+.carry-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 3px;
+    pointer-events: auto;
+    margin-bottom: 5px;
+}
+
+/* Print */
+@media print {
+    .top-nav, .sidebar, .btn-hint-mini { display: none !important; }
+    #app { padding: 0; }
+    .two-pane-container { display: block; }
+    .a4-paper { box-shadow: none; padding: 0; min-width: 100%; }
+    .v-prob-wrapper.wrong, .v-prob-wrapper.correct { background: transparent; }
+    .v-ans { border: transparent; background: transparent; }
+    .carry-box { border: 1px dashed transparent; } /* Hide carry box outlines in print */
+}
+
+.sidebar-toggle-btn {
+    display: none; position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: var(--primary); color: white; border: none; border-radius: 50px;
+    padding: 12px 20px; font-size: 1rem; font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+}
+.sidebar-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:150; }
+.sidebar-overlay.active { display: block; }
+
+@media (max-width: 768px) {
+    .top-nav { padding: 10px 15px; }
+    .logo { font-size: 1.1rem; }
+    .nav-btn { padding: 6px 10px; font-size: 0.85rem; margin-left: 5px; }
+    #app { padding: 10px; }
+    .menu-cards { flex-direction: column !important; align-items: center !important; gap: 15px !important; }
+    .menu-card { width: 90% !important; padding: 30px 20px !important; }
+    .card-icon { font-size: 3rem !important; }
+    .menu-card h3 { font-size: 1.5rem !important; }
+    .menu-card p { white-space: normal !important; }
+    .two-pane-container.active { flex-direction: column !important; }
+    .sidebar {
+        position: fixed; bottom: 0; left: 0; width: 100%; max-height: 80vh; overflow-y: auto;
+        border-radius: 20px 20px 0 0; transform: translateY(100%); transition: transform 0.3s ease;
+        z-index: 160; box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+    .sidebar.open { transform: translateY(0); }
+    .sidebar-toggle-btn { display: block; }
+    .worksheet-area { width: 100%; }
+    .a4-paper { padding: 15px; min-width: unset; min-height: unset; }
+    .paper-title { font-size: 1.5rem !important; }
+    .paper-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .grid-container { grid-template-columns: repeat(2, 1fr) !important; gap: 12px; }
+    .wrong-container { grid-template-columns: repeat(2, 1fr) !important; }
+    .vertical-math { font-size: 1.4rem; }
+    .vc { width: 22px; min-height: 28px; font-size: 1.4rem; }
+    .v-ans { font-size: 1.4rem; }
+    #game-area { height: 400px !important; }
+    .game-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .full-view { padding: 20px 15px; }
+    .op-btns { grid-template-columns: 1fr 1fr; }
+}
